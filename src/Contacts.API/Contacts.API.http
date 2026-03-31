@@ -1,0 +1,37 @@
+@Contacts.API_HostAddress = http://localhost:5253
+
+### CREATE CONTACT
+POST {{Contacts.API_HostAddress}}/api/contact
+Content-Type: application/json
+
+{
+  "name": "Pedro",
+  "birthDate": "1990-01-01",
+  "gender": 1
+}
+
+### GET ALL CONTACTS
+GET {{Contacts.API_HostAddress}}/api/contact
+Accept: application/json
+
+### GET CONTACT BY ID
+GET {{Contacts.API_HostAddress}}/api/contact/{{contactId}}
+Accept: application/json
+
+### UPDATE CONTACT
+PUT {{Contacts.API_HostAddress}}/api/contact/{{contactId}}
+Content-Type: application/json
+
+{
+  "name": "Pedro Atualizado",
+  "birthDate": "1990-01-01",
+  "gender": 2
+}
+
+### DEACTIVATE CONTACT
+PATCH {{Contacts.API_HostAddress}}/api/contact/{{contactId}}/deactivate
+Accept: application/json
+
+### DELETE CONTACT
+DELETE {{Contacts.API_HostAddress}}/api/contact/{{contactId}}
+Accept: application/json
